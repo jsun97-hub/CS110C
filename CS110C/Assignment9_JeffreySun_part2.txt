@@ -1,0 +1,135 @@
+CS110C Spring 2025
+Assignment 9
+Jeffrey Sun
+
+1.  Beginning with an empty binary search tree, what binary search tree is formed when you insert the following values in the order given?  Use the algorithm discussed in videos/pdfs and textbook; namely search the binary search tree for the new entry, and insert the new entry at the position it would have been found.  
+
+A, B, W, J, N, T, E
+
+Answer:
+
+1)      A
+
+2)      A
+         \
+          B
+3)      A
+         \
+          B
+           \
+            W
+4)      A
+         \
+          B
+           \
+            W
+           /
+          J  
+5)      A
+         \
+          B
+           \
+            W
+           /
+          J
+           \
+            N  
+6)      A
+         \
+          B
+           \
+            W
+           /
+          J
+           \
+            N
+             \
+              T    
+7)      A
+         \
+          B
+           \
+            W
+           /
+          J
+         / \
+        E   N
+             \
+              T    
+
+
+2.  Same as question 1, but with the following values:
+
+B, T, E, A, N, W, J
+
+1)      B
+
+2)      B
+         \
+          T
+
+3)      B
+         \
+          T
+         /
+        E
+
+4)      B
+       / \
+      A   T
+         /
+        E
+
+5)      B
+       / \
+      A   T
+         /
+        E
+         \
+          N
+
+6)      B
+       / \
+      A   T
+         /
+        E
+         \
+          N
+           \
+	    W
+
+7)      B
+       / \
+      A   T
+         /
+        E
+         \
+          N
+         / \
+	J   W
+
+
+
+3.  What is the maximum number of nodes in a binary search tree of height 3?  4?  h?
+
+Max nodes h = 3: 15
+Max nodes h = 4: 31
+Max nodes h: 2^(h+1)-1
+
+
+4.  In which order could you insert these values into an empty binary search tree in order to create a binary search tree with height 3?  A, B, W, J, N, T, E.  
+
+J, B, T, A, E, N, W 
+
+
+5.  Consider the binary search tree below.  If you start with this binary search tree, what does it look like after you insert the nodes 80, 65, 75, 45, 35, and 25 in that order?
+
+                             0060
+                            /    \
+                        0020      0070
+                       /  \       /   \
+                   0010    0040  0065  0080
+                          /    \       /
+                      0030     0050  0075
+                     /  \       /
+                 0025  0035   0045

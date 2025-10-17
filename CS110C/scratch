@@ -1,0 +1,53 @@
+int lefties(BinaryNode* nodePtr){
+    // base case:
+    if (nodePtr == nullptr || nodePtr->isLeaf()){                               
+        return 0;
+    }
+    // recursive case:
+    // count the current node if it is a left child node
+    int rootCount = 0;
+    if (nodePtr->getLeftChild() != nullptr){                                 
+        rootCount = 1;                                                          
+    }
+    // recursively call function on left subtree
+    int leftCount = lefties(nodePtr->getLeftChild());
+    // recursively call function on right subtree
+    int rightCount = lefties(nodePtr->getRightChild());
+    // return the results from the left and right subtrees, adding for the current node if it is also a left child node
+    return rootCount + leftCount + rightCount;
+} // end lefties
+
+bronze(heap1: Heap, heap2: Heap): integer{
+    n1 = number of nodes in heap1
+    array1 = an empty array of size n1
+    for i from 0 to (n1 - 1){
+        array1[i] = the root of heap1
+        remove the root of heap1
+    }
+
+    n2 = number of nodes in heap2
+    array2 = an empty array of size n2
+    for i from 0 to (n2 - 1){
+        array2[i] = the root of heap2
+        remove the root of heap2 
+    }
+
+    array3 = array1 + array2
+    n3 = length of array3
+    for i from 0 to (n3 - 2){
+        swapped = false
+        for j from 0 to (n3 - i - 2){
+            if array3[j] < array3[j + 1]{
+                // swap
+                temp = array3[j]
+                array3[j] = array3[j + 1]
+                array3[j + 1] = temp
+                swapped = true
+            } 
+        }
+        if swapped == false{
+        exit outer i loop
+        }
+    }
+    return array3[2]
+}

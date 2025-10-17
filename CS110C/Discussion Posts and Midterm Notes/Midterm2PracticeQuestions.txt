@@ -1,0 +1,243 @@
+For questions 1-2, assume you have an ADT sorted list which currently has 10 integer entries.  All of the standard ADT sorted list operations discussed in class and textbook are available, including:
+
+insertSorted(newEntry: ItemType): void 
+remove(position: integer): boolean 
+removeSorted(entry: ItemType): boolean
+
+1. True/False: Command remove(5) is issued.  After this, the element previously at position 7 is guaranteed to be at position 6.
+
+Answer 1: True. All elements after element 5 will move one position to the left (that is, that will be at intial position - 1).
+
+2.  True/False: insertSorted(100) will always insert 100 at the end of the list.
+
+Answer 2: False. insertSorted would only insert 100 at the end of the list if 100 is larger than all of the entries already in the list.
+
+**3. You have an array of n unsorted integers.  In big-O notation, what's the worst case efficiency of using insertSorted() to insert them all into a sorted list?  Assume the sorted list is implemented using a link-based approach.
+
+Answer 3: O(n2). Since linked-lists must be traversed, with each element, the linked list must be traversed in n time. This can be simplified to n*(n-1)/2, which can be generalized as O(n2) time when removing constants.
+
+4. True/False: a stack is a FIFO (first in first out) system
+
+Answer 4: False. A stack is a LIFO (Last in, first out) system whereas a queue is a FIFO system.
+
+**5. You have an algorithm which processes a string containing an algebraic expression.  Every time it sees open parenthesis ‘(‘ it pushes it on a stack.  Every time it sees close parenthesis ‘)’ it pops one element off the stack.  You process an expression using this algorithm and each push and pop operation returns true (success).  How would you test if the expression has balanced parenthesis?
+
+Answer 5: Since the algorithm pushes when it encounters '(' and pops when it encounters ')', the expression is balanced if and only if the stack is empty after the entire string is processed.
+
+6.  Assume you have a stack implemented which supports the following operations discussed in the videos and the textbook:
+
++isEmpty(): boolean
++push(newEntry: ItemType): boolean                  
++pop(): boolean
++peek(): ItemType
+
+What would peek() return after using push() to add these three items to it in order: 2 4 3? 
+
+Answer 6: peek() would return 3, since it was the last item pushed onto the stack.
+
+7. True/False: a queue is a FIFO (first in first out) system
+
+Answer 7: True.
+
+8. You've implemented a queue for a concierge phone line for customers of a Las Vegas casino in which customers are served in the order they called in.  Your boss tells you that customers with higher VIP status levels should be served before customers of lower VIP status levels.  What ADT could you use to accomplish this?
+
+Answer 8: Priority queue. A queue would allow for customers to be served in the order they called. Adding 'priority' functionality to the queue would allow VIP customers to be added to the queue with an additional or higher priority variable, which the queue would then scan for, recognize, and process first.
+
+9. You enqueue the following items into a queue of integers: 5 2 3.  What will peekFront() return?
+
+Answer 9: 5.
+
+10. True/False: each node in a binary tree has exactly two children.
+
+Answer 10: False. A binary tree will have leaf nodes with no children. All other non-leaf nodes however should have exactly one or two children.
+
+**11.  What is the efficiency of traversal of a binary tree in big-O notation?  A binary search tree?
+
+Answer 11: O(n). For binary trees and BSTs, traversal algorithms must visit every node. Therefore, for a tree with n nodes, the efficieny is O(n).
+
+12. True/false: the following tree is a balanced binary search tree
+
+                    0080
+                   /    \
+               0020      0070
+              /    \
+          0010      0040
+                   /    \
+               0030      0050
+
+Answer 12: False. A BALANCED binary tree must have subtrees that differ in height by no more than 1 level. This above tree's left and right subtrees from the root have heights of 3 and 1, respectively. Furthermore, 0070 is less than 0080 but is to the RIGHT of 0080; this is another reason that this tree is not a balanced BST.
+
+13. What's the minimum height of a binary tree with n nodes?
+
+Answer 13: log2(n+1)-1
+
+14. If I add the element 45 to this binary search tree, where could it go?  Make sure to specify if it is a right or left child of its parent.
+
+                    0080
+                   /    \
+               0020      0070
+              /    \
+          0010      0040
+                   /    \
+               0030      0050
+
+Answer 14: 0080 > left > 0020 > right > 0040 > right > 0050 > left. 45 would go to the left of 0050.
+
+15. Suppose I have an array-based queue which is implemented with a circular array in the state depicted below.  Illustrate the circular array after the following two operations:
+
+enqueue(9)
+dequeue()
+
+front -> 2, 4, 1, 7, [], [], [], [] <- max_queue - 1
+                  ^
+                 back
+
+Answer 15: front -> 4, 1, 7, 9, [], [], [], [] <- max_queue - 1
+
+**16. Write a C++ function sum() which returns the sum of all entries in a node-based binary search tree containing integers.  You may assume each node contains a valid integer.  You can assume the BinaryNode class supports the BinaryNode member functions discussed in class and the textbook: getItem(), getLeftChildPtr(), getRightChildPtr().
+
+// nodePtr: pointer to the root of the tree we want to sum
+int sum(BinaryNode* nodePtr)
+
+Answer 16:
+int sum(BinaryNode* nodePtr){
+    if (nodePtr == nullptr){
+        return 0;
+    }
+    else{
+        // utilize pre-order traversal
+        // note: the order of traversal should not matter for a sum function
+        return nodePtr->getItem() + 
+               sum(nodePtr->getLeftChildPtr()) +
+               sum(nodePtr->getRightChildPtr());
+    }
+}
+
+**17. Write a pseudocode function sumPositive() which adds up all of the positive elements in a queue containing integers.
+
+sumPositive(aQueue: Queue): integer
+For example, if aQueue contains, from front to back: 2, -3, 4, -10, 1
+
+your function should return 7.  It is acceptable if you modify aQueue in the function.
+
+You can assume that the queue supports the functions discussed in class and the textbook (and only these functions):
+
+isEmpty(): boolean
+enqueue(newEntry: integer): boolean 
+dequeue(): boolean
+peekFront(): integer
+
+Answer 17:
+sumPositive(aQueue: Queue): integer{
+    sum: integer = 0
+    while (!aQueue.isEmpty()){
+        if (aQueue.peekFront() > 0){
+            sum = sum + aQueue.peekFront()
+        }
+        aQueue.dequeue()
+    }
+    return sum
+}
+
+Midterm Question 19:Write a pseudocode function which modifies a stack containing integers so that every element in the stack is doubled.  For example:
+
+aStack before function: aStack after function:
+
+top-> 3                         top-> 6                         
+
+      2                               4                         
+
+      1                               2                         
+
+ 
+
+The stack implements the functions discussed in class and the textbook (and only these functions):
+
++isEmpty(): boolean
+
++push(newEntry: integer): boolean                  
+
++pop(): boolean
+
++peek(): integer
+
+ 
+
+Hint: use temporary stack(s).  
+
+// doubles every element in aStack, which is passed in by reference
+
+doubleStack(aStack: Stack)
+
+Answer:
+doubleStack(aStack: Stack)
+{
+    tempStack = a new empty Stack
+    while (aStack is not empty)
+    {
+        // double the top element of aStack and push it onto tempStack
+        tempStack.push(aStack.peek()*2)
+        // pop top element off aStack
+        aStack.pop()
+    }
+    while(tempStack is not empty)
+    {
+        // push top element of tempStack back onto aStack
+        aStack.push(tempStack.peek())
+        // pop top element of tempStack
+        tempStack.pop()
+    }
+}
+
+Midterm Question 20:
+Write a C++ function shortName which returns the number of nodes containing short names in a link-based binary tree containing strings at each node.  A short name is defined as a string with 3 or fewer characters.  Hint: use the length() function to determine the length of a string.  For example, if string s contains "Bob", s.length() will return 3.
+
+ 
+
+You must use the BinaryNode class below for each node in the tree.  You cannot assume any other classes or functions are available.
+
+class BinaryNode
+
+{
+
+public:
+
+  string item;
+
+  BinaryNode *leftChildPtr;
+
+  BinaryNode *rightChildPtr;
+
+};
+
+ 
+
+You can assume that your function is called with parameter nodePtr pointing to a valid binary tree with one or more nodes.
+
+// nodePtr: pointer to the root of tree we need to search
+
+int shortName(BinaryNode* nodePtr)
+
+Answer:
+int shortName(BinaryNode* nodePtr)
+{
+    // define base case
+    if (nodePtr == nullptr)
+    {
+        return 0;
+    }
+    // define recursive case
+    else
+    {
+        int countRoot = 0;
+        if (nodePtr->item.length() <= 3)
+        {
+            countRoot = 1;
+        }
+        int countLeft = shortName(nodePtr->leftChildPtr);
+        int countRight = shortName(nodePtr->rightChildPtr);
+
+        // return within else block so that each subtrees root, left subtree, and right subtree are being added
+        return countRoot + countLeft + countRight;
+    }
+}

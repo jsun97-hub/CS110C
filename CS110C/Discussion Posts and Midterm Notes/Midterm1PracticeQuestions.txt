@@ -1,0 +1,234 @@
+1. Consider the recursive function first() below.  What is a problem with it?
+
+//prints out the first element of an array recursively
+void first(int theArray[], int size)
+{
+  if (size == 1)
+    cout << theArray[0];
+  else {
+    first(theArray, size);
+  }
+}
+
+Answer:
+Despite the function using size to determine if it should recur, it does not modify size, thus the function will recur indefinitely.
+
+2.  Write a recursive C++ function that returns the maximum value in an integer array of length size.  You may assume the array passed in and its size are valid, and size is at least 1.  It should have the following signature:
+
+int max(int array[], int size)
+
+Answer#2:
+
+int max(int array[], int size){
+  if (size == 1){ // base case
+    return array[0];
+  }
+  else{
+    if (array[0] >= array[size]){ // if first >= last, then recur over size -1 
+      return max(array + 1, size - 1); // we can move the pointer for the array by +1 or +n elements 
+    }
+    else{
+      return max(array, size - 1);
+    }
+  }
+}
+
+Answer:
+int max(int array[], int size){
+    if (size == 1){ // base case; return element if size == 1
+        return array[0];
+    }
+    int maxInt = max(array, size -1); // recrusive case; returns first element through first trace
+    if (array[0] > array[size - 1]){ // recurs through array and compares to maxInt
+        return array[0]; // keep current element of the array if is larger than maxInt
+    }
+    else{
+        return maxInt; // keep maxInt if it is larger than the current element of the array
+    }
+}
+
+3.  Trace through one iteration of the quick sort partition algorithm for the following array.  Write out the values in the array after each swap and indicate the swaps which occurred.  Assume you are using the first element as the pivot.  
+5 1 8 2 9 3 1
+
+Answer:
+5 _ 1 8 2 9 3 1
+    ^         ^ swap
+    i         j
+5 _ 1 8 2 9 3 1
+      ^     ^   swap
+      i     j
+5 _ 1 3 2 9 8 1
+        ^ ^     nothing
+        i j
+5 _ 1 3 2 9 8 1
+^       ^ ^
+        i j     swap pivot into i + 1 since its at the beginning
+2 1 3 5 9 8 1
+
+4.  What is an advantage of an array-based list over a linked list?
+
+Answer:
+An array-based list can be indexed without traversing the list, which is must more efficient for accessing array elements.
+
+5.  Assume you have an ADT list which currently has 10 entries.  You would like to add an element with new entry x to the beginning of the list.  Which of the following insert operations does it:
+
+a) insert(0,x)
+
+b) insert(1,x)
+
+c) insert(10,x)
+
+d) none of these
+
+Answer:
+b) insert(1,x) because an ADT list begins its index at 1, not 0.
+
+6.  You have the same list as question 5.
+
+True/False: the command remove(5) is issued.  After this, the element which was previously at position 7 will be at position 6. 
+
+Answer: True, because when we remove the 5th item from the ADT list, everything from position 6 onwards will shift -1 positions.
+
+7a.  The ADT list method remove() removes from the list the entry at a given position.  We'd like a new method removeEntry which removes the first (or only) occurrence of a given entry from the list.  Write a pseudocode function which does this.  You may use the standard ADT list functions we discussed in the videos/pdfs -- insert(), remove(), getEntry(), setEntry(), getLength().  It should have the following signature:
+
+removeEntry(theList: List, entry: ItemType)
+
+Answer:
+Assuming that entry is the value, not the position. If it is the position, then we would just need an extra line of code:
+getEntry(entry) --> then use this as the if criteria during the search
+Thought process:
+- iterate from start of the list to the end of the list
+- as soon as the entry is found, save the position and exit loop
+  - break?
+- remove the entry at saved position
+
+removeEntry(theList: List, entry: ItemType){
+  int position = -1
+  for (int i = 1; i < getLength(list); i++){ // iterate from 1 to size because its a list, not an array
+    if getEntry(list,i) == entry{
+      position = i;
+      break;
+    }
+  }
+  if (position > 0){
+    remove(position)
+  }
+}
+
+7b. Specify what happens if there are multiple entries with the value to be removed.
+
+Answer:
+The removeEntry method should only remove a single entry with the value specified. The method also scans the entire list to find the first instance of the target value, thus only the first instance of the target value will be removed from the list.
+
+8.  True/False: In the general case, a linked list provides a faster setEntry() time than an array based list.
+
+Answer: False, because indexing is faster in an ADT list, setEntry() provides a slower time in an linked list compared to an ADT list. If it were insert() or remove(), where in an ADT list shifting would be required, then a linked list would perform better.
+
+9.  You have an integer array of length n.  What is the worst-case complexity of sorting it using a quick sort?  A bubble sort?  State your answers in big-O notation.
+
+Answer:
+
+quick sort - O(nlogn)
+bubble sort - O(n2)
+
+10. You have an integer array of length 5.  What is the best-case number of comparisons a bubble sort needs to make?
+
+Answer: 
+4, if the array is already sorted, bubble sort would only need to iterate through the array once and compare elements 0 and 1, 1 and 2, 2 and 3, and 3 and 4 for a total of 4 comparisons.
+
+11.  You have an integer array of length 5.  What is the worst-case number of swaps a selection sort needs to make?  
+
+Answer: 
+5, if the array is reverse sorted, then selection sort would need to make 25 comparisons as it is of O(n2) complexity and 5 swaps.
+
+12.  What is the worst-case complexity of a linear search on a sorted array of length n?  State your answer using big-O notation.
+
+Answer:
+O(n), the worst-case complexity of such a scenario would be if the search went from the start to end of the sorted array and the target value was at the end of the array, requiring the search to iterate of n elements.
+
+13.  Consider the doubly-linked list we discussed in the videos/pdfs in which each node points both to the next node, and to the previous node.  The list contains integer entries.
+
+Write a C++ function printReverse() that prints out all elements in the list in reverse order.  It must take one parameter: a pointer the last node in the list.  
+You may assume that the parameter passed in points to a valid doubly-linked list. It should have the following signature:
+
+void printReverse(Node* tail);
+You may use the Node class defined below for your nodes, or design your own.
+
+class Node {
+  public:
+    int data;
+    Node* next;
+    Node* prev;
+};
+
+Answer:
+thought process:
+-doubly linked list, starting from tail pointer
+-define a new pointer, curPtr, to be point at the same place as tail
+-print node at which  curPtr is pointing
+-set curPtr to now point at the same address that Node.prev is pointing at
+-traverse list using the *prev of each node and print node values as we traverse
+
+void printReverse(Node *tail){
+  Node* curPtr = tail; // define curPtr to be tailPtr
+  for (int i = ItemCount; i > 0; i--){ // iterate through list elements backwards and until i == 0, which is past the first element at i == 1
+    cout << curPtr->data;
+    curPtr = curPtr->prev;
+  }
+}
+
+Test #20
+
+-check last element to see if even
+-if even, recursively call function with size-1 to truncate
+-if odd, 
+  - how will i remove this specific element?
+-return size at the end
+-base case when array[] = null
+
+#include <iostream>
+using namespace std;
+
+int numOdds(int array[], int size){
+  if (size == 0){ // base case; should return 0 as to not add more to implicit odd count
+    return 0;
+  }
+  if ((array[0] % 2) != 0){ // if an odd is found
+    return 1 + numOdds(array + 1, size - 1); // add +1 to implicit count, recursively call function but point to the second element rather than the first element and decrement size within function signature
+  }
+  else{ //if an even is found
+    return numOdds(array + 1, size - 1); // same thing as even case, but without implicitly adding a +1
+  }
+}
+
+int main(){
+  int aSize = 3;
+  int anArray[aSize] = {22, 15, 23};
+  cout << "There are " << numOdds(anArray, aSize) << " odd numbers in anArray.";
+  return 0;
+}
+
+Test #19
+thought process:
+-traverse linked list till we get to the end
+  ~ with no length parameter or implied method, we can use a while loop? Iterate until we find nullptr
+-once we get to the end, the pointer at this node should = nullptr
+-once we get here, change the pointer to equal head instead of nullptr
+
+class Node {
+  public:
+    int data;
+    Node* next;
+
+    /////////////////////////
+    
+void makeCircular(Node* head){
+  Node* current = head; // initialize a pointer called current, which will help us traverse the list and modify pointers
+  while (current->next != nullptr){ // iterate until we reach the last node, which points to nullptr
+    current = current->next; // set current pointer to next so we can traverse the list
+  } // end while-loop; at this point, we should have traversed to the end of the list and current->next = nullptr
+  current->next = head;  // point the last node towards head instead of nullptr, thus making the list circular
+}
+
+    ///////////////////////////////
+};    

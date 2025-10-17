@@ -1,0 +1,203 @@
+1A. a b c + -
+
+a
+STACK
+
+b
+a
+STACK
+
+c
+b
+a
+STACK
+
+b
+a
+STACK   operand2 = c
+
+a
+STACK   operand2 = c    operand1 = b
+
+a
+STACK   operand2 = c    operand1 = b    result = b + c
+
+b + c
+a
+STACK
+
+a
+STACK   operand2 = b + c
+
+STACK   operand2 = b + c  operand1 = a
+
+STACK   operand2 = b + c  operand1 = a    result = a - (b + c)
+
+finalResult = a - (b + c) = 7 - (3 + 12)
+finalResult = -8
+
+1B. a b c - d * +
+
+a
+STACK
+
+b
+a
+STACK
+
+c
+b
+a
+STACK
+
+b
+a
+STACK   operand2 = c
+
+a
+STACK   operand2 = c    operand1 = b
+
+a
+STACK   operand2 = c    operand1 = b    result = b - c
+
+b - c
+a
+STACK
+
+d
+b - c
+a
+STACK
+
+b - c
+a
+STACK   operand2 = d
+
+a
+STACK   operand2 = d    operand1= b - c
+
+a
+STACK   operand2 = d    operand1= b - c     result = d * (b - c)
+
+d * (b - c)
+a
+STACK
+
+a
+STACK   operand2 = d * (b - c)
+
+STACK   operand2 = d * (b - c)  operand1 = a
+
+STACK   operand2 = d * (b - c)  operand1 = a    result = a + (d * (b - c))
+
+finalResult = a + (d * (b - c)) = 7 + (-5 * (3 - 12)) = 7 + (-5 * (-9))
+finalResult = 52    
+
+2A. a - b + c
+
+STACK
+
+postfixExp = a
+
+-
+STACK
+
+postfixExp = a
+
+-
+STACK
+
+postfixExp = a b
+
+STACK
+
+postfixExp = a b -
+
++
+STACK
+
+postfixExp = a b -
+
++
+STACK
+
+postfixExp = a b - c 
+
+STACK
+
+postfixExp = a b - c + 
+
+2B. a - (b / c * d)
+
+STACK
+
+postfixExp = a
+
+-
+STACK
+
+postfixExp = a
+
+(
+-
+STACK
+
+postfixExp = a
+
+(
+-
+STACK
+
+postfixExp = a b 
+
+/
+(
+-
+STACK
+
+postfixExp = a b 
+
+/
+(
+-
+STACK
+
+postfixExp = a b c
+
+*
+/
+(
+-
+STACK
+
+postfixExp = a b c
+
+*
+/
+(
+-
+STACK
+
+postfixExp = a b c d
+
+/
+(
+-
+STACK
+
+postfixExp = a b c d *
+
+(
+-
+STACK
+
+postfixExp = a b c d * /
+
+-
+STACK
+
+postfixExp = a b c d * /
+
+STACK
+
+postfixExp = a b c d * / -
